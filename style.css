@@ -94,7 +94,7 @@ input {
 
 /* text of each possible answer */
 label {
-	line-height: 5rem;;
+	line-height: 5rem;
 	font-size: 2rem;
 }
 
@@ -112,7 +112,8 @@ button {
 	text-align: center;
 	margin-left: auto;
 	margin-right: auto;
-	width: 50%;
+	width: 70%;
+	font-size: 2.2rem;
 }
 
 /* div container for final results */
@@ -122,12 +123,11 @@ button {
 	position: relative;
 	top: 5rem;
 	color:midnightblue;
-	font-size: 2rem;
 }
 
 /* text showing final score out of 5 */
 p {
 	text-align: center;
 	display: inline;
-	font-size: 3rem;
+	font-size: 1.5rem;
 }
