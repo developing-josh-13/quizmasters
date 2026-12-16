@@ -1,110 +1,133 @@
-@media (max-width: 1250px) {
-
-}
-
-/* Entire page (level 0) */
+/* entire viewport */
 html {
-	background-color:silver;
+	background-color:lavender;
+	@media (prefers-color-scheme: dark) {
+		background-color:midnightblue;
+	}
+
 	font-family:'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
 	overflow: hidden;
-}
-/* Navigation bar (level 1) */
+	}
+
+/* nav bar */
 nav {
-	background-color:linen;
+	background-color:cornflowerblue;
+	@media (prefers-color-scheme: dark) {
+		background-color:darkslateblue;
+	}
+
 	position: fixed;
-	top: 0px;
-	left: 0px;
-	right: 0px;
+	top: 0rem;
+	left: 0rem;
+	right: 0rem;
 	display:flex;
 	justify-content:space-evenly;
-	font-size: 25px;
-	line-height: 50px;
+	font-size: 1.3rem;
+	line-height: 3rem;
+
+	@media (device-width < 35rem) {
+	display: grid;
+  	grid-template-columns: repeat(4, 1fr);
+  	grid-gap: 0.05rem;
+	line-height: 2.5rem;
+	}
 }
 
-/* Links in navbar (level 2) */
+/* text in navbar */
 a {
+	color:black;
+	@media (prefers-color-scheme: dark) {
+		color:whitesmoke;
+	}
+
 	text-align: center;
 	text-transform: uppercase;
 	width: auto;
 	text-decoration: none;
-	color: black;
 }
 
-/* Div container for entire page's content (level 1) */
-.wholepage {
+/* div container for main quiz content*/
+.main {
+	color:black;
+	@media (prefers-color-scheme: dark) {
+		color:whitesmoke;
+	}
+
 	display: flex;
   	flex-direction: column;
   	align-items: flex-start;
 	justify-content: space-between;
-	color:midnightblue;
 	position: relative;
-	top: 75px;
+	top: 5rem;
 }
 
-/* Title headings (level 2) */
+/* text of current question */
 h1 {
-	font-size: 40px;
-	padding: 45px;
+	background-color:cornflowerblue;
 	border: groove black;
-	background-color:linen;
+	@media (prefers-color-scheme: dark) {
+		background-color:darkslateblue;
+		border:groove snow;
+	}
+
+	font-size: 2.5rem;
+	padding: 2rem;
 	margin-left: auto;
 	margin-right: auto;
+	text-align: center;
 }
 
-/* Main text */
-.report {
+/* div container of all possible answers */
+.answers {
+  	flex-direction: row;
+  	align-items: center;
+	vertical-align:center;
+	padding: 0.3rem;
+	height: 3rem;
+	position: relative;
+}
+
+/* radios of each possible answer */
+input {
+	transform:scale(1.3);
+}
+
+/* text of each possible answer */
+label {
+	line-height: 5rem;;
+	font-size: 2rem;
+}
+
+/* prev & next question buttons */
+button {
+	margin-top: 5rem;
+	font-size: 1.5rem;
+	cursor:pointer;
+	background-color: linen;
+	border: groove black;
+}
+
+/* div container for final results */
+.summary {
 	text-align: center;
 	margin-left: auto;
 	margin-right: auto;
 	width: 50%;
 }
 
-/* Paragraph text (level 2) */
-p {
-	font-size: 20px;
-	text-align: center;
-	display: inline;
-}
-
-/* Div container for all answers (level 3) */
-.answers {
-  	flex-direction: row;
-  	align-items: center;
-	vertical-align:center;
-	padding: 5px;
-	height: 50px;
-	position: relative;
-}
-
-/* Each answer's radio button (level 4) */
-input {
-	transform:scale(1.3);
-}
-
-/* Each answer's text label (level 4) */
-label {
-	line-height: 75px;
-	font-size: 30px;
-}
-
-/* Div container for all question navigation buttons (level 3) */
-.buttons {
-	margin-top: 75px;
-}
-
-/* Each question navigation button (level 4) */
-button {
-	font-size: 25px;
-	cursor:pointer;
-	background-color: linen;
-	border: groove black;
-}
-
-/* Results content */
+/* div container for final results */
 #results {
 	display: none;
 	flex-direction: column;
 	position: relative;
-	top: 75px;
+	top: 5rem;
 	color:midnightblue;
+	font-size: 2rem;
+}
+
+/* text showing final score out of 5 */
+p {
+	text-align: center;
+	display: inline;
+	font-size: 3rem;
 }
