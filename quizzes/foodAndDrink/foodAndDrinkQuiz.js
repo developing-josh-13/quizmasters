@@ -163,15 +163,13 @@ function goToPrev() {
 		next.removeEventListener("click", showResults);
 		next.addEventListener("click", goToNext);
 	}
+
 	// FINAL: Call display question function
 	displayQuestion();
-	
-	
 }
 
 // Move to post-quiz results screen
 function showResults(){
-
 	document.getElementById("quiz").style.display = "none";
 	document.getElementById("results").style.display = "flex";
 	document.getElementById("yourscore").innerHTML = `${userScore}`;
