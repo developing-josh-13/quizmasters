@@ -1,48 +1,48 @@
 // All questions for Sports quiz and their corresponding answers //
 const questions = [
-	{ // Q1
+	{
 		question: 'Which F1 driver has the most Grand Prix victories of all time?',
 		answers: [
-			{answer: 'Ayrton Senna', correct: 'no'},
-			{answer: 'Michael Schumacher', correct: 'no'},
-			{answer: 'Lewis Hamilton', correct: 'yes'},
-			{answer: 'Sebastian Vettel', correct: 'no'}
+			{choice: 'Ayrton Senna', correct: 'no'},
+			{choice: 'Michael Schumacher', correct: 'no'},
+			{choice: 'Lewis Hamilton', correct: 'yes'},
+			{choice: 'Sebastian Vettel', correct: 'no'}
 		]
 	},
-	{ // Q2
+	{
 		question: 'How many points does a touchdown score in the NFL?',
 		answers: [
-			{answer: '6', correct: 'yes'},
-			{answer: '7', correct: 'no'},
-			{answer: '8', correct: 'no'},
-			{answer: '9', correct: 'no'}
+			{choice: '6', correct: 'yes'},
+			{choice: '7', correct: 'no'},
+			{choice: '8', correct: 'no'},
+			{choice: '9', correct: 'no'}
 		]
 	},
-	{ // Q3
+	{
 		question: 'In which US city is the prestigious Masters golf tournament held every year?',
 		answers: [
-			{answer: 'San Diego, California', correct: 'no'},
-			{answer: 'Phoenix, Arizona', correct: 'no'},
-			{answer: 'Augusta, Georgia', correct: 'yes'},
-			{answer: 'Jacksonville, Florida', correct: 'no'}
+			{choice: 'San Diego, California', correct: 'no'},
+			{choice: 'Phoenix, Arizona', correct: 'no'},
+			{choice: 'Augusta, Georgia', correct: 'yes'},
+			{choice: 'Jacksonville, Florida', correct: 'no'}
 		]
 	},
-	{ // Q4
-		question: 'What is the name of the NBA team for Indiana?',
+	{
+		question: 'What is the name of the Indiana\'s NBA team?',
 		answers: [
-			{answer: 'Hornets', correct: 'no'},
-			{answer: 'Grizzlies', correct: 'no'},
-			{answer: 'Celtics', correct: 'no'},
-			{answer: 'Pacers', correct: 'yes'}
+			{choice: 'Hornets', correct: 'no'},
+			{choice: 'Grizzlies', correct: 'no'},
+			{choice: 'Celtics', correct: 'no'},
+			{choice: 'Pacers', correct: 'yes'}
 		]
 	},
-	{ // Q5
+	{
 		question: 'Which city hosted the last Summer Olympic Games in 2024?',
 		answers: [
-			{answer: 'Beijing, China', correct: 'no'},
-			{answer: 'Paris, France', correct: 'yes'},
-			{answer: 'Sydney, Australia', correct: 'no'},
-			{answer: 'Barcelona, Spain', correct: 'no'}
+			{choice: 'Beijing, China', correct: 'no'},
+			{choice: 'Paris, France', correct: 'yes'},
+			{choice: 'Sydney, Australia', correct: 'no'},
+			{choice: 'Barcelona, Spain', correct: 'no'}
 		]
 	}
 ]
