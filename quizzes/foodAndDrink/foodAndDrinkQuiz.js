@@ -67,11 +67,6 @@ const radioButtons = document.getElementsByTagName('input')
 const nextButton = document.getElementById("next");
 const prevButton = document.getElementById("prev");
 
-function showNextButton() {
-	// Change button's visibility to displayed
-	nextButton.hidden = false;
-};
-
 // Display current question on screen
 function displayQuestion(){
 	next.hidden = true;
