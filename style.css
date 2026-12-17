@@ -100,11 +100,15 @@ label {
 
 /* prev & next question buttons */
 button {
+	background-color:cornflowerblue;
+	border: groove black;
+	@media (prefers-color-scheme: dark) {
+		background-color:darkslateblue;
+		border:groove snow;
+	}
 	margin-top: 5rem;
 	font-size: 1.5rem;
 	cursor:pointer;
-	background-color: linen;
-	border: groove black;
 }
 
 /* div container for final results */
@@ -125,7 +129,7 @@ button {
 	color:midnightblue;
 }
 
-/* text showing final score out of 5 */
+/* paragraph text for how to play page and final results page */
 p {
 	text-align: center;
 	display: inline;
