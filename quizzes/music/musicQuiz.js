@@ -1,3 +1,4 @@
+// All questions for Music quiz and their corresponding answers //
 const questions = [
 	{ // Q1
 		question: 'Which song has the most streams on Spotify with over 5 billion?',
@@ -46,123 +47,124 @@ const questions = [
 	}
 ]
 
-
 // Shuffles the questions
 function shuffle(array) {
-	for (let i = array.length - 1; i > 0; i--) {
-		const j = Math.floor(Math.random() * (i + 1));
-		[array[i], array[j]] = [array[j], array[i]];
+	for (let original = array.length - 1; original > 0; original--) {
+		const replace = Math.floor(Math.random() * (original + 1));
+		[array[original], array[replace]] = [array[replace], array[original]];
 	}
 };
 shuffle(questions);
 
-// Placeholders that will get updated as the quiz progresses
+// Placeholders to be updated
 let questionIndex = 0;
-let correctAnswers = [];
-let chosenAnswers = [];
+let currentQuestion = questions[questionIndex];
 let userScore = 0;
+let correctAnswers = []
+let submittedAnswers = []
 
-// Contains all possible answers to current question
-let inputs = document.getElementsByTagName('input');
-console.log(inputs);
+const radioButtons = document.getElementsByTagName('input')
+const nextButton = document.getElementById("next");
+const prevButton = document.getElementById("prev");
 
 // Display current question on screen
 function displayQuestion(){
-	// Fill in h1 tag with current question
-	document.getElementById("question").innerHTML = questions[questionIndex].question;
+	next.hidden = true;
+	currentQuestion = questions[questionIndex];
+	// Display current question in h1 tag
+	document.getElementById("question").innerHTML = currentQuestion.question;
+	console.log('You are at question index: ' + questionIndex);
+	console.log('Your score is: ' + userScore)
 	
-	// Fill in label tags with answers to current question
-	for (let i = 0; i < questions[questionIndex].answers.length; i++) {
-	document.getElementById(`ans${i + 1}`).innerHTML = questions[questionIndex].answers[i].answer;
+	for (let index = 0; index < currentQuestion.answers.length; index++) {
+		// Reset radio buttons from any previous input
+		radioButtons[index].checked = false;
+		// Display answers to current question in label tags
+		document.getElementById(`ans${index + 1}`).innerHTML = currentQuestion.answers[index].choice;
+		// Make clicking any radio button display the Next button
+		radioButtons[index].addEventListener("click", showNextButton);
 	}
 
-	let next = document.getElementById("next");
-	let prev = document.getElementById("prev");
+	// Make clicking Next or Prev button call respective functions
+	prevButton.addEventListener("click", goToPrev);
+	nextButton.addEventListener("click", goToNext);
 
-	// Modify behaviour of Next Question button based on the current question
-	if (questionIndex == 4) {
-		next.removeEventListener("click", nextQuestion);
-		next.innerHTML = "Submit &#9989;";
-		next.addEventListener("click", finalResults);
-	} else {
-		next.removeEventListener("click", finalResults);
-		next.innerHTML = "Next Question &#9193;";
-		next.addEventListener("click", nextQuestion);
-	}
-
-	// Modify behaviour of Previous Question button based on the current question
-	if (questionIndex != 0 ) {
-		prev.hidden = false;
-		prev.innerHTML = "Previous Question &#9194;"
-		prev.addEventListener("click", prevQuestion);
-	} else {
+	// Hide prev button if we are on the very first question
+	if (questionIndex == 0){
 		prev.hidden = true;
-		prev.removeEventListener("click", prevQuestion);
+	} else {
+		prev.hidden = false;
+	}
+	
+	// Have a submit button for final question
+	if (questionIndex == 4){
+		next.innerHTML = 'Submit &#9989;';
 	}
 }
 
-// Move to next question
-function nextQuestion() {
-	// Check which answer is selected and add it to chosenAnswers array
-	for (let i = 0; i < questions[questionIndex].answers.length; i++) {
-		if (inputs[i].checked == true) {
-			chosenAnswers.push(questions[questionIndex].answers[i].answer)
-		}
-		// Reset radio buttons post-answer-check
-		inputs[i].checked = false;
-	};
 
-	// Add correct answer to correctAnswers array
-	correctAnswers.push(questions[questionIndex].answers.find(answer => answer.correct == "yes").answer);
+// Move to next question
+function goToNext() {
+	console.log('Going to next question');
+
+	// Loop through radio buttons
+	for (let buttonIndex = 0; buttonIndex < radioButtons.length; buttonIndex++) {
+		// Find radio index that is checked
+		if (radioButtons[buttonIndex].checked == true) {
+			// Extract answer from checked radio button
+			const nearestLabel = radioButtons[buttonIndex].nextSibling;
+			submittedAnswers.push(nearestLabel.nextSibling.innerHTML);
+			console.log('You chose: ' + submittedAnswers[questionIndex]);
+		}
+		
+		// Check if an answer in the array is correct
+		if (currentQuestion.answers[buttonIndex].correct == 'yes'){
+			// Add that answer to correctAnswers array
+			correctAnswers.push(currentQuestion.answers[buttonIndex].choice)
+		}
+	}
+	console.log('The correct answer is: ' + correctAnswers[questionIndex]);
+	// If correct and chosen answers on current question match, increment score
+	if (correctAnswers[questionIndex] == submittedAnswers[questionIndex]) {
+		userScore++;
+	}
+
 
 	questionIndex++;
-	displayQuestion();
+	if (questionIndex == 5){
+		showResults();
+	} else {
+		displayQuestion();
+	}
 };
 
 // Move to previous question
-function prevQuestion() {
-
-	// Remove last chosen and correct answers from their arrays
-	chosenAnswers.pop();
+function goToPrev() {
+	console.log('Going to previous question');
+	// Decrease question index by 1
+	questionIndex--;
+	// If final index of answer arrays both match
+	if (correctAnswers[questionIndex] == submittedAnswers[questionIndex]) {
+		// Decrease user score by 1
+		userScore--;
+	}
+	
+	// Remove last index from both answer arrays
 	correctAnswers.pop();
-	console.log(chosenAnswers);
-	console.log(correctAnswers);
-
-	// Reset radio buttons
-	for (let i = 0; i < 4; i++) {
-		inputs[i].checked = false;
+	submittedAnswers.pop();
+	
+	// Changing Submit button back to Next button in case going back from final question 
+	if (questionIndex < 4) {
+		next.removeEventListener("click", showResults);
+		next.addEventListener("click", goToNext);
 	}
 
-	userScore--;
-	questionIndex--;
+	// FINAL: Call display question function
 	displayQuestion();
-	console.log(questionIndex);
 }
 
-function finalResults(){
-
-	// Check which answer is selected and add it to chosenAnswers array
-	for (let i = 0; i < questions[questionIndex].answers.length; i++) {
-		if (inputs[i].checked == true) {
-			chosenAnswers.push(questions[questionIndex].answers[i].answer)
-		}
-		// Reset radio buttons post-answer-check
-		inputs[i].checked = false;
-	};
-
-	// Add correct answer to correctAnswers array
-	correctAnswers.push(questions[questionIndex].answers.find(answer => answer.correct == "yes").answer);
-
-	// If each answer matches, increment user score by 1
-	for (let i = 0; i < questions.length; i++) {
-		console.log(chosenAnswers[i]);
-		console.log(correctAnswers[i]);
-		if (chosenAnswers[i] === correctAnswers[i]) {
-		userScore++;
-		
-		}
-	}
-
+// Move to post-quiz results screen
+function showResults(){
 	document.getElementById("quiz").style.display = "none";
 	document.getElementById("results").style.display = "flex";
 	document.getElementById("yourscore").innerHTML = `${userScore}`;
